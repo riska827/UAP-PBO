@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.uap_pbo.DashboardController"
+            prefWidth="720" prefHeight="520">
+    <top>
+        <VBox spacing="6" style="-fx-background-color: #1e293b; -fx-padding: 14;">
+            <Label fx:id="lblJudulApp" text="CampusWallet"
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblRingkasan" text="Jumlah Item: 0 | Total Aktif: Rp0"
+                   style="-fx-text-fill: #cbd5e1; -fx-font-size: 13px;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="14" right="14" bottom="14" left="14"/>
+            </padding>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Kategori:"/>
+                <fx:define>
+                    <ToggleGroup fx:id="tgKategori"/>
+                </fx:define>
+                <RadioButton fx:id="rbMakan" text="Makan &amp; Minum" toggleGroup="$tgKategori" selected="true"/>
+                <RadioButton fx:id="rbKuliah" text="Kebutuhan Kuliah" toggleGroup="$tgKategori"/>
+                <RadioButton fx:id="rbHiburan" text="Hiburan" toggleGroup="$tgKategori"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <TextField fx:id="tfJudul" promptText="Judul (cth: Nasi Padang)" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="tfNominal" promptText="Nominal (cth: 18000)" prefWidth="150"/>
+                <TextField fx:id="tfKeterangan" promptText="Tempat / MK / Jenis" prefWidth="180"/>
+                <DatePicker fx:id="dpTanggal" prefWidth="140"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <Button text="Tambah Catatan" onAction="#handleTambahCatatan"/>
+                <Button text="Hapus Terpilih" onAction="#handleHapusCatatan"/>
+                <Button text="Simpan Data" onAction="#handleSimpan"/>
+            </HBox>
+
+            <Label text="Daftar Catatan Keuangan:" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="lvCatatan" prefHeight="150" VBox.vgrow="ALWAYS"/>
+
+            <Label text="Riwayat Log (.txt):" style="-fx-font-weight: bold;"/>
+            <TextArea fx:id="taRiwayat" prefHeight="110" editable="false"/>
+        </VBox>
+    </center>
+</BorderPane>
